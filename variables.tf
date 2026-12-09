@@ -15,6 +15,10 @@ Optional:
             - kms_key_arn (optional)
             - log_type (required)
             - resource_arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -31,6 +35,11 @@ EOT
         log_type     = string
         resource_arn = string
       })))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
